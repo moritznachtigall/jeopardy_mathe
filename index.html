@@ -11,26 +11,26 @@
 <header><h1>Mathe<span>·</span>Liga</h1><div class="actions"><button id="fullscreen">⛶ Vollbild</button><button id="newGame" hidden>Neue Runde</button></div></header>
 <main>
 <section id="setup" class="setup">
-<h2>Bereit für die nächste Runde?</h2><p class="muted">Mathematik-Quiz für das Gymnasium · Klassen 7–10 · 30 Sekunden pro Aufgabe</p>
-<div class="cols"><label class="control">Klassenstufe<select id="grade"><option>7</option><option>8</option><option>9</option><option selected>10</option></select></label><label class="control">Anzahl Teams<select id="teamCount"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="control">Falsche Antwort<select id="penalty"><option value="0">0 Punkte</option><option value="1">Punktabzug</option></select></label></div>
+<h2>Bereit für die nächste Runde?</h2><p class="muted">Mathematik-Quiz für das Gymnasium · Klassen 7–10 · Ohne Taschenrechner · Papier und Stift erlaubt</p>
+<div class="cols"><label class="control">Klassenstufe<select id="grade"><option>7</option><option>8</option><option>9</option><option selected>10</option></select></label><label class="control">Anzahl Teams<select id="teamCount"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="control">Falsche Antwort<select id="penalty"><option value="0">0 Punkte</option><option value="1">Punktabzug</option></select></label><label class="control">Bedenkzeit je Standardfrage (Sek.)<input type="number" id="roundSeconds" min="5" max="300" step="1" value="30" inputmode="numeric" required></label></div>
 <h3>Teams</h3><div id="teamNames" class="teams-edit"></div>
 <h3>Themen für diese Runde</h3><p class="muted small">Wähle die bereits behandelten Inhalte aus. Jede Kategorie enthält fünf Aufgaben von 100 bis 500 Punkten.</p><div id="topics" class="topic-list"></div><p id="setupError" class="error" hidden>Bitte mindestens eine Kategorie auswählen.</p>
 <button class="primary start" id="start">Spiel starten</button><button id="resume" class="start" hidden>Letztes Spiel fortsetzen</button>
 <p class="small muted">Aufgaben orientiert am <a href="https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/unterricht/rahmenplaene/RP_MA_AHR_7-10.pdf" target="_blank" rel="noopener">Rahmenplan Mathematik Sek I Gymnasium MV (2019)</a>. Kurzaufgaben zur Wiederholung, keine vollständige Abbildung aller Kompetenzen.</p>
 </section>
 <section id="game" hidden>
-<div id="boardView"><div class="topline"><div id="turnLabel" class="active-label"></div><div id="progress" class="progress"></div></div><div id="scoreboard" class="scoreboard"></div><div class="board-wrap"><div id="board" class="board"></div></div><div class="foot"><span>Feld wählen · Richtig gelöste Felder tragen die Teamfarbe.</span><div><button id="undo" class="tiny-btn">↶ Letzte Wertung rückgängig</button> <button id="finish" class="primary">🏆 Finale starten</button> <button id="finishNoFinal" class="tiny-btn">Endstand ohne Finale</button></div></div></div>
+<div id="boardView"><div class="topline"><div id="turnLabel" class="active-label"></div><div id="progress" class="progress"></div></div><div id="scoreboard" class="scoreboard"></div><div class="board-wrap"><div id="board" class="board"></div></div><div class="foot"><span>Ohne Taschenrechner · Richtig gelöste Felder tragen die Teamfarbe.</span><div><button id="undo" class="tiny-btn">↶ Letzte Wertung rückgängig</button> <button id="finish" class="primary">🏆 Finale starten</button> <button id="finishNoFinal" class="tiny-btn">Endstand ohne Finale</button></div></div></div>
 <div id="questionView" class="question" hidden><div class="question-top"><div><div id="questionMeta" class="question-meta"></div><div id="questionTeam" class="active-label"></div></div><div id="clock" class="timer"><strong id="seconds">30</strong><small id="timerLabel">Sekunden</small></div></div><div class="timer-track"><div id="timerFill" class="timer-fill"></div></div><div class="question-panel"><p id="prompt" class="prompt"></p><div id="solution" class="solution" hidden><b>Lösung</b><span id="answer"></span></div></div><div id="grading"><p class="small muted" style="text-align:center;margin:0">Antwort welchem Team zuordnen?</p><div id="answerTeams" class="team-select"></div><div class="question-actions"><button id="reveal">Lösung anzeigen</button><button id="correct" class="correct">✓ Richtig</button><button id="wrong" class="wrong-btn">✗ Falsch</button><button id="skip">Ohne Wertung</button></div></div><div id="result" hidden><p id="resultNote" class="result-note"></p><div class="question-actions"><button id="back" class="primary">Zurück zur Spielwand</button></div></div></div>
 <div id="finalView" hidden>
 <div id="wagerView" class="final-card">
 <div class="final-badge">🏆 DIE FINALRUNDE</div>
 <h2>Punkteeinsatz</h2>
-<p class="muted">Jedes Team nennt der Lehrkraft seinen Einsatz geheim (z. B. auf einem Zettel). Die Eingabe ist verdeckt.</p>
+<p class="muted">Jedes Team nennt der Lehrkraft seinen Einsatz geheim (leise oder auf einem Zettel). Die Eingabe ist verdeckt.</p>
 <div id="wagerTeam" class="final-step"></div><p id="wagerProgress" class="muted"></p><p id="wagerLimit"></p>
 <form id="wagerForm" class="wager-box"><label for="wagerInput">Einsatz in ganzen Punkten</label><input id="wagerInput" type="password" inputmode="numeric" pattern="[0-9]+" autocomplete="off" required placeholder="••••" aria-describedby="wagerLimit"><p class="error" id="wagerError" hidden>Bitte gib einen gültigen Einsatz innerhalb des verfügbaren Punktestands ein.</p><button class="primary" type="submit" id="wagerNext">Einsatz bestätigen</button></form>
 <div class="final-controls"><button id="wagerBack">Vorheriges Team</button><button id="cancelWager">Finale abbrechen</button></div>
 </div>
-<div id="finalReady" class="final-card" hidden><div class="final-badge">🏆 FINALE</div><h2>Alle Einsätze stehen!</h2><p id="finalReadyTopic"></p><p class="muted">Die Teams haben 60 Sekunden Zeit für dieselbe Aufgabe. Antworten aufschreiben und erst auf dein Signal zeigen.</p><div class="final-controls"><button class="primary" id="launchFinal">Aufgabe aufdecken · 60 Sekunden</button><button id="editWagers">Einsätze ändern</button><button id="cancelReady">Finale abbrechen</button></div></div>
+<div id="finalReady" class="final-card" hidden><div class="final-badge">🏆 FINALE</div><h2>Alle Einsätze stehen!</h2><p id="finalReadyTopic"></p><p class="muted">Die Teams haben 60 Sekunden Zeit für dieselbe Aufgabe. Ohne Taschenrechner beraten und die Antwort auf Papier notieren. Erst auf dein Signal zeigen.</p><div class="final-controls"><button class="primary" id="launchFinal">Aufgabe aufdecken · 60 Sekunden</button><button id="editWagers">Einsätze ändern</button><button id="cancelReady">Finale abbrechen</button></div></div>
 <div id="finalQuestion" class="question" hidden><div class="question-top"><div><div class="final-badge">🏆 FINALE</div><div id="finalTopic" class="question-meta"></div></div><div id="finalClock" class="timer"><strong id="finalSeconds">60</strong><small id="finalTimerLabel">Sekunden</small></div></div><div class="timer-track"><div id="finalTimerFill" class="timer-fill"></div></div><div class="question-panel"><p id="finalPrompt" class="prompt"></p><div id="finalSolution" class="solution" hidden><b>Lösung</b><span id="finalAnswer"></span></div></div><div id="finalRevealControls" class="question-actions"><button class="primary" id="finalReveal">Lösung aufdecken &amp; bewerten</button><button id="cancelQuestionFinal">Finale abbrechen</button></div><div id="finalGrading" hidden><p class="muted" style="text-align:center">Bewerte jede Antwort. Die Einsätze bleiben bis zur Auswertung verborgen.</p><div id="finalGradeTeams" class="ranking"></div><div class="final-controls"><button class="primary" id="finalCommit">Auswertung &amp; Siegerehrung</button><button id="cancelGradingFinal">Finale abbrechen</button></div></div></div>
 </div>
 <div id="winnerView" class="winner" hidden><p class="muted">Endstand</p><h2 id="winnerTitle"></h2><div id="ranking" class="ranking"></div><div id="finalSummary" hidden></div><button id="again" class="primary">Neue Runde starten</button> <button id="continueGame">Zurück zur Spielwand</button></div>
@@ -43,109 +43,109 @@ const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a, pick=a=>a[rand(0,a.length
 const C=(name,gen)=>({name,gen});
 const curriculum={
 7:[
-C("Zuordnungen",d=>{let a=rand(2,8),b=rand(2,9),k=rand(2,12),t=rand(2,6);return [
-()=>Q(a+" Hefte kosten "+a*k+" €. Wie viel kosten "+b+" Hefte?",b*k+" €"),
-()=>Q("y ist proportional zu x. Für x = "+a+" gilt y = "+a*k+". Bestimme den Proportionalitätsfaktor.",k),
-()=>Q(a+" Personen brauchen "+b*t+" Stunden. Wie lange brauchen "+a*t+" Personen bei gleichem Arbeitstempo?",b+" h"),
+C("Zuordnungen",d=>{let a=rand(2,6),b=rand(2,8),k=rand(2,5),t=rand(2,4);return [
+()=>Q(a+" Hefte kosten "+a*k+" €. Wie viel kostet ein Heft?",k+" €"),
+()=>Q("y ist proportional zu x. Für x = "+a+" gilt y = "+a*k+". Wie groß ist y für x = "+b+"?",b*k),
+()=>Q(a+" Personen brauchen "+b+" Stunden. Wie lange brauchen doppelt so viele Personen?",num(b/2)+" Stunden (gleiches Arbeitstempo)"),
 ()=>Q("x und y sind antiproportional. x = "+a+", y = "+b*k+". Wie groß ist y für x = "+a*k+"?",b),
-()=>Q(a+" Maschinen schaffen "+a*k+" Teile pro Stunde. Wie viele Teile schaffen "+b+" Maschinen in "+t+" Stunden?",b*k*t)
+()=>Q(a+" gleich schnelle Maschinen brauchen "+b*t+" Stunden. Wie viele Maschinen schaffen dieselbe Arbeit in "+b+" Stunden?",a*t+" Maschinen")
 ][d]()}),
-C("Prozent & Zinsen",d=>{let p=pick([5,10,20,25,50]),g=rand(2,20)*20,z=g*p/100;return [
+C("Prozent & Zinsen",d=>{let p=pick([10,20,25,50,75]),g=pick([40,60,80,100,120,160,200]),z=g*p/100;return [
 ()=>Q("Berechne "+p+" % von "+g+" €.",num(z)+" €"),
 ()=>Q("Ein Preis von "+g+" € wird um "+p+" % reduziert. Neuer Preis?",num(g-z)+" €"),
 ()=>Q(num(z)+" € entsprechen "+p+" %. Wie groß ist der Grundwert?",g+" €"),
-()=>Q("Ein Kapital von "+g+" € wird ein Jahr mit "+p+" % verzinst. Endkapital?",num(g+z)+" €"),
-()=>Q("Ein Preis beträgt nach "+p+" % Rabatt "+num(g-z)+" €. Wie hoch war der ursprüngliche Preis?",g+" €")
+()=>{let p=pick([5,10,20]);return Q("Ein Kapital von "+g+" € wird ein Jahr mit "+p+" % verzinst. Wie viel Zinsen erhält man?",num(g*p/100)+" €")},
+()=>{let p=pick([10,20,25,50]),g=pick([40,60,80,100,120,200]);return Q("Nach "+p+" % Rabatt kostet etwas "+num(g*(100-p)/100)+" €. Ursprünglicher Preis?",g+" €")}
 ][d]()}),
-C("Rationale Zahlen",d=>{let a=rand(2,20),b=rand(2,15),c=rand(2,9);return [
-()=>Q("−"+a+" + "+b,a*-1+b),
+C("Rationale Zahlen",d=>{let a=rand(2,15),b=rand(2,10),c=rand(2,6);return [
+()=>Q("−"+a+" + "+b,b-a),
 ()=>Q("−"+a+" − (−"+b+")",b-a),
-()=>Q("(−"+a+") · (−"+b+")",a*b),
+()=>Q("(−"+b+") · (−"+c+")",b*c),
 ()=>Q("−"+a+" + "+b+" · (−"+c+")",-a-b*c),
-()=>Q("("+a+" − "+b+") · (−"+c+") − "+a,(a-b)*-c-a)
+()=>Q("Vereinfache im Kopf: "+a+" − ("+a+" + "+b+") · 2 + "+a, -2*b)
 ][d]()}),
-C("Ebene Geometrie",d=>{let a=rand(2,12),b=rand(3,12),h=rand(2,10),w=rand(25,75);return [
-()=>Q("Ein Dreieck hat Winkel "+w+"° und "+(w+10)+"°. Dritter Winkel?",170-2*w+"°"),
-()=>Q("Fläche eines Parallelogramms mit g = "+a+" cm und h = "+h+" cm?",a*h+" cm²"),
-()=>Q("Fläche eines Dreiecks mit g = "+a+" cm und h = "+h+" cm?",num(a*h/2)+" cm²"),
-()=>Q("Trapez: parallele Seiten "+a+" cm und "+b+" cm, Höhe "+h+" cm. Fläche?",num((a+b)*h/2)+" cm²"),
-()=>Q("Ein Kreis hat Radius "+a+" cm. Gib die Fläche exakt mit π an.",a*a+"π cm²")
+C("Ebene Geometrie",d=>{let a=rand(2,10),h=pick([2,4,6,8]),w=rand(4,7)*10,b=rand(2,8);return [
+()=>Q("Ein Dreieck hat zwei Winkel "+w+"° und 30°. Dritter Winkel?",150-w+"°"),
+()=>Q("Parallelogramm: g = "+a+" cm, h = "+h+" cm. Fläche?",a*h+" cm²"),
+()=>Q("Dreieck: g = "+a+" cm, h = "+h+" cm. Fläche?",a*h/2+" cm²"),
+()=>Q("Trapez: parallele Seiten "+2*a+" cm und "+2*b+" cm, Höhe 2 cm. Fläche?",2*(a+b)+" cm²"),
+()=>{let k=rand(2,5);return Q("Ein Kreisradius wird mit "+k+" multipliziert. Mit welchem Faktor ändert sich die Kreisfläche?",k*k)}
 ][d]()}),
-C("Körperdarstellung",d=>{let a=rand(2,12),b=rand(2,11),c=rand(2,10),n=rand(3,8);return [
-()=>Q("Ein Quader hat "+a+" cm Länge. Wie viele Kanten dieser Richtung hat er?",4),
+C("Körperdarstellung",d=>{let a=rand(2,8),b=rand(2,8),c=rand(2,5),n=rand(3,8);return [
+()=>{let t=pick(["Ecken","Kanten","Flächen"]);return Q("Wie viele "+t+" hat ein Würfel?",({"Ecken":8,"Kanten":12,"Flächen":6})[t])}, 
 ()=>Q("Eine Pyramide hat ein "+n+"-Eck als Grundfläche. Wie viele Ecken hat sie?",n+1),
 ()=>Q("Eine Pyramide mit "+n+"-eckiger Grundfläche hat wie viele Kanten?",2*n),
 ()=>Q("Quader "+a+" cm × "+b+" cm × "+c+" cm: Wie lang sind alle 12 Kanten zusammen?",4*(a+b+c)+" cm"),
 ()=>Q("Ein Quader ist "+a+" cm breit, "+b+" cm tief und "+c+" cm hoch. Welche Maße hat der Grundriss?",a+" cm × "+b+" cm")
-][d]()})
+][d]()}),
 ],
 8:[
-C("Lineare Funktionen",d=>{let m=rand(2,7),n=rand(-8,8),x=rand(2,9),k=rand(2,5);return [
+C("Lineare Funktionen",d=>{let m=rand(2,5),n=rand(-6,6),x=rand(2,6),k=rand(2,5);return [
 ()=>Q("f(x) = "+m+"x"+sign(n)+". Berechne f("+x+").",m*x+n),
 ()=>Q("f(x) = −"+m+"x"+sign(n)+". Wie groß ist die Steigung?",-m),
 ()=>Q("f(x) = "+m+"x − "+m*x+". Bestimme die Nullstelle.",x),
-()=>Q("Eine Gerade verläuft durch (0 | "+n+") und ("+x+" | "+(m*x+n)+"). Gib f(x) an.","f(x) = "+m+"x"+sign(n)),
-()=>Q("f(x) = "+m+"x"+sign(n)+". Für welches x ist f(x) = "+(m*k+n)+"?",k)
+()=>Q("Eine Gerade verläuft durch (0 | "+n+") und (2 | "+(2*m+n)+"). Gib f(x) an.","f(x) = "+m+"x"+sign(n)),
+()=>Q("Die Geraden y = "+m+"x"+sign(n)+" und y = "+m+"x"+sign(n+k)+" haben wie viele Schnittpunkte?","Keine – sie sind parallel und verschieden.")
 ][d]()}),
-C("Terme & Gleichungen",d=>{let a=rand(2,9),b=rand(2,9),x=rand(2,8);return [
+C("Terme & Gleichungen",d=>{let a=rand(2,6),b=rand(2,5),x=rand(2,6);return [
 ()=>Q("Vereinfache: "+a+"x + "+b+"x",(a+b)+"x"),
 ()=>Q("Löse: "+a+"x + "+b+" = "+(a*x+b),"x = "+x),
 ()=>Q("Multipliziere aus: "+a+"(x − "+b+")",a+"x − "+a*b),
 ()=>Q("Multipliziere aus: (x + "+b+")²","x² + "+2*b+"x + "+b*b),
-()=>Q("Löse: "+a+"(x + "+b+") = "+(a*(x+b)+x)+" − x","x = "+x)
+()=>Q("Vereinfache: (x + "+b+")² − (x − "+b+")²",4*b+"x")
 ][d]()}),
-C("Pythagoras",d=>{let [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[9,12,15]]),k=rand(1,4);a*=k;b*=k;c*=k;return [
+C("Pythagoras",d=>{let [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);return [
 ()=>Q("Katheten: "+a+" cm und "+b+" cm. Hypotenuse?",c+" cm"),
 ()=>Q("Hypotenuse "+c+" cm, eine Kathete "+a+" cm. Andere Kathete?",b+" cm"),
 ()=>Q("Rechteck: "+a+" cm × "+b+" cm. Diagonale?",c+" cm"),
-()=>Q("Ein "+c+" m langes Seil reicht vom Boden zu einem Punkt "+b+" m hoch. Abstand am Boden?",a+" m"),
-()=>Q("Hypotenusenabschnitte p = "+a+" cm und q = "+b+" cm. Gib die Höhe h exakt als Wurzel an.","√"+a*b+" cm (gleichwertige Wurzelform möglich)")
+()=>Q("Kann ein Dreieck mit Seiten "+a+", "+b+" und "+(c+1)+" cm rechtwinklig sein?","Nein: "+a+"² + "+b+"² = "+c+"²."),
+()=>{let k=rand(2,7);return Q("Ein rechtwinkliges Dreieck hat zwei gleich lange Katheten von "+k+" cm. Hypotenuse exakt?",k+"√2 cm")}
 ][d]()}),
-C("Ähnlichkeit & Körper",d=>{let a=rand(2,9),b=rand(2,9),k=rand(2,5);return [
+C("Ähnlichkeit & Körper",d=>{let a=rand(2,8),b=rand(2,6),k=rand(2,4);return [
 ()=>Q("Strecke "+a+" cm wird mit Faktor "+k+" gestreckt. Neue Länge?",a*k+" cm"),
 ()=>Q("Maßstab 1:"+k*1000+": "+a+" cm auf der Karte entsprechen wie vielen Metern?",a*k*10+" m"),
-()=>Q("Prisma: Grundfläche "+a*b+" cm², Höhe "+k+" cm. Volumen?",a*b*k+" cm³"),
-()=>Q("Zylinder: r = "+a+" cm, h = "+b+" cm. Volumen exakt mit π?",a*a*b+"π cm³"),
-()=>Q("Pyramide: Grundfläche "+a*b*3+" cm², Höhe "+k+" cm. Volumen?",a*b*k+" cm³")
+()=>Q("Prisma: Grundfläche "+a*2+" cm², Höhe "+k+" cm. Volumen?",2*a*k+" cm³"),
+()=>Q("Ein Zylinder mit Radius "+a+" cm hat Höhe "+b+" cm. Seine Höhe verdoppelt sich. Volumenfaktor?",2),
+()=>Q("Alle Kanten eines Würfels werden mit Faktor "+k+" verlängert. Volumenfaktor?",k**3)
 ][d]()}),
-C("Wahrscheinlichkeit",d=>{let a=rand(2,9),b=rand(2,9),n=rand(2,5),k=rand(1,5);return [
-()=>Q("Eine Urne enthält "+a+" rote und "+b+" blaue Kugeln. P(rot)?",frac(a,a+b)),
+C("Wahrscheinlichkeit",d=>{let a=rand(2,6),b=rand(2,6),n=rand(2,4),k=rand(1,5);return [
+()=>Q("Eine Urne enthält "+a+" rote und "+b+" blaue Kugeln. P(rot)?",frac(a,a+b)+" (gleichwertiger Bruch genügt)"),
 ()=>Q("Fairer Würfel: P(Augenzahl größer als "+k+")?",frac(6-k,6)),
-()=>Q("Eine Urne enthält "+a+" rote und "+b+" blaue Kugeln. P(nicht rot)?",frac(b,a+b)),
+()=>Q("Urne: "+a+" rote und "+b+" blaue Kugeln. P(nicht rot)?",frac(b,a+b)),
 ()=>Q("Faire Münze "+n+"-mal werfen: P(immer Kopf)?","1/"+2**n),
-()=>Q("Fairer Würfel, "+n+" Würfe: P(mindestens eine 6)?","1 − (5/6)"+exp(n))
+()=>Q("Fairer Würfel, "+n+" Würfe: P(mindestens eine 6)? Gib einen exakten Term an.","1 − (5/6)"+exp(n))
 ][d]()})
 ],
 9:[
-C("Statistik",d=>{let a=rand(2,15),b=rand(2,8),c=rand(2,8),n=rand(2,9);return [
+C("Statistik",d=>{let a=rand(2,10),b=rand(2,5),c=rand(2,5),n=rand(2,5);return [
 ()=>Q("Daten: "+[a,a+b,a+b+c,a+b].join(", ")+". Modalwert?",a+b),
 ()=>Q("Daten: "+[a,a+b,a+b+c,a+1].join(", ")+". Spannweite?",b+c),
 ()=>Q("Daten: "+[a+b,a,a+2*b].join(", ")+". Median?",a+b),
 ()=>Q("Daten: "+[a,a+b,a+2*b].join(", ")+". Arithmetisches Mittel?",a+b),
 ()=>Q("Drei Werte haben Mittelwert "+(a+b)+". Zwei Werte sind "+a+" und "+(a+b-n)+". Dritter Wert?",a+2*b+n)
 ][d]()}),
-C("Potenzen & Wurzeln",d=>{let a=rand(2,15),b=rand(2,8),c=rand(2,6);return [
+C("Potenzen & Wurzeln",d=>{let a=rand(2,9),b=rand(2,5),c=rand(2,4);return [
 ()=>Q("Berechne √"+a*a+".",a),
-()=>Q("Berechne "+a+exp(2)+".",a*a),
+()=>Q("Berechne "+a+"².",a*a),
 ()=>Q("Vereinfache für x ≠ 0: x"+exp(b+c)+" : x"+exp(b),"x"+exp(c)),
-()=>{let m=pick([2,3,5]);return Q("Vereinfache √"+(a*a*m)+". Ziehe den größten Quadratfaktor heraus.",a+"√"+m)}, 
-()=>Q("Vereinfache für a > 0: (a"+exp(b)+")"+exp(c)+" : a"+exp(b),"a"+exp(b*c-b))
+()=>{let a=rand(2,4),m=pick([2,3,5]);return Q("Vereinfache √"+(a*a*m)+". Ziehe den größten Quadratfaktor heraus.",a+"√"+m)},
+()=>Q("Vereinfache für a > 0: (a"+exp(b)+")"+exp(c)+" : a"+exp(b),"a"+exp(b*(c-1)))
 ][d]()}),
-C("Lineare Gleichungssysteme",d=>{let x=rand(2,9),y=rand(2,9),a=rand(2,5),b=rand(2,5);return [
+C("Lineare Gleichungssysteme",d=>{let x=rand(2,7),y=rand(2,7),a=rand(2,4),b=rand(2,4);return [
 ()=>Q("x = "+x+"\ny = x + "+y+". Bestimme y.",x+y),
 ()=>Q("x + y = "+(x+y)+"\nx = "+x+". Bestimme y.",y),
 ()=>Q("x + y = "+(x+y)+"\nx − y = "+(x-y)+". Löse das System.","x = "+x+", y = "+y),
 ()=>Q("y = "+a+"x\nx + y = "+((a+1)*x)+". Löse das System.","x = "+x+", y = "+a*x),
-()=>Q(a+"x + y = "+(a*x+y)+"\n"+b+"x − y = "+(b*x-y)+"\nLöse das System.","x = "+x+", y = "+y)
+()=>Q("x + y = "+a+"\n2x + 2y = "+(2*a+b)+"\nWie viele Lösungen hat das System? Begründe.","Keine: Verdoppelt man die erste Gleichung, müsste rechts "+2*a+" stehen.")
 ][d]()}),
-C("Quadratische Funktionen",d=>{let x=rand(2,9),y=rand(2,9),a=rand(2,5),b=rand(-6,6);return [
+C("Quadratische Funktionen",d=>{let x=rand(2,6),y=rand(2,6),b=rand(-5,5);return [
 ()=>Q("f(x) = x²"+sign(b)+". Berechne f("+x+").",x*x+b),
 ()=>Q("f(x) = (x − "+x+")²"+sign(b)+". Scheitelpunkt?","S("+x+" | "+b+")"),
 ()=>Q("Löse x² = "+x*x+".","x = ±"+x),
 ()=>Q("Löse (x − "+x+")(x + "+y+") = 0.","x = "+x+" oder x = −"+y),
-()=>Q("Löse x²"+sign(y-x)+"x − "+x*y+" = 0.","x = "+x+" oder x = −"+y)
+()=>Q("Löse x²"+(y===x?"":sign(y-x)+"x")+" − "+x*y+" = 0.","x = "+x+" oder x = −"+y)
 ][d]()}),
-C("Potenz- & Wurzelfunktionen",d=>{let a=rand(2,7),b=rand(2,8),c=rand(2,9);return [
+C("Potenz- & Wurzelfunktionen",d=>{let a=rand(2,4),b=rand(2,8),c=rand(2,5);return [
 ()=>Q("f(x) = x³. Berechne f(−"+a+").",-(a**3)),
 ()=>Q("f(x) = √x. Berechne f("+b*b+").",b),
 ()=>Q("Für welches x ist f(x) = √(x − "+a+") definiert?","x ≥ "+a),
@@ -154,54 +154,54 @@ C("Potenz- & Wurzelfunktionen",d=>{let a=rand(2,7),b=rand(2,8),c=rand(2,9);retur
 ][d]()})
 ],
 10:[
-C("Logarithmen",d=>{let b=rand(2,5),x=rand(2,5),y=rand(2,4);return [
+C("Logarithmen",d=>{let b=pick([2,3,5]),x=rand(2,b===5?3:4),y=rand(2,4);return [
 ()=>Q("log"+sub(b)+"("+b**x+")",x),
-()=>Q("Löse "+b+ " · "+b+"ˣ = "+b**(x+1)+".","x = "+x),
-()=>Q("log"+sub(b)+"("+b**x+") + log"+sub(b)+"("+b**y+")",x+y),
-()=>Q("log"+sub(b)+"("+b**(x+y)+") − log"+sub(b)+"("+b**y+")",x),
-()=>Q("Löse: ln(x) = "+y+". Gib x exakt an.","x = e"+exp(y))
+()=>Q("Löse "+b+" · "+b+"ˣ = "+b**(x+1)+".","x = "+x),
+()=>Q("log"+sub(b)+"("+b+exp(y)+") + log"+sub(b)+"("+b+exp(x)+")",x+y),
+()=>Q("log"+sub(b)+"("+b+exp(x+y)+") − log"+sub(b)+"("+b+exp(y)+")",x),
+()=>Q("Löse: ln(x) + "+y+" = "+(y+x)+". Gib x exakt an.","x = e"+exp(x))
 ][d]()}),
-C("Exponentialfunktionen",d=>{let a=rand(2,9),b=rand(2,4),x=rand(2,4),c=rand(2,10);return [
+C("Exponentialfunktionen",d=>{let a=rand(2,5),b=pick([2,3]),x=rand(2,3),c=rand(2,8);return [
 ()=>Q("f(x) = "+a+" · "+b+"ˣ. Berechne f(0).",a),
 ()=>Q("f(x) = "+a+" · "+b+"ˣ. Berechne f("+x+").",a*b**x),
 ()=>Q("Eine Kultur mit "+a+"00 Zellen verdoppelt sich stündlich. Anzahl nach "+x+" Stunden?",a*100*2**x),
 ()=>Q("f(x) = "+a+" · "+b+"ˣ − "+c+". Gleichung der waagerechten Asymptote?","y = −"+c),
-()=>Q("Ein Bestand von "+a*100+" wird jede Stunde halbiert. Nach wie vielen Stunden beträgt er "+num(a*100/2**x)+"? ",x+" h")
+()=>{let y=rand(2,5),v=rand(2,5)*10;return Q("Ein Bestand halbiert sich jede Stunde. Nach "+y+" Stunden bleiben "+v+" übrig. Wie groß war er anfangs?",v*2**y)}
 ][d]()}),
-C("Trigonometrie",d=>{let a=rand(2,12),b=rand(2,12),k=rand(2,8),w=pick([30,45,60]);return [
+C("Trigonometrie",d=>{let a=rand(2,9),b=rand(2,6),k=rand(2,4),w=pick([30,45,60]);return [
 ()=>Q("sin("+w+"°) exakt angeben.",({30:"1/2",45:"√2/2",60:"√3/2"})[w]),
 ()=>Q("Rechtwinkliges Dreieck: Hypotenuse "+2*a+" cm, Winkel 30°. Länge der Gegenkathete?",a+" cm"),
 ()=>Q("Rechtwinkliges Dreieck: Ankathete "+a+" cm, Gegenkathete "+a*k+" cm. tan(α)?",k),
-()=>Q("Dreieck: a = "+a+" cm, b = "+b+" cm, eingeschlossener Winkel 30°. Flächeninhalt?",num(a*b/4)+" cm²"),
+()=>Q("Dreieck: a = "+2*a+" cm, b = "+2*b+" cm, eingeschlossener Winkel 30°. Flächeninhalt?",a*b+" cm²"),
 ()=>Q("Dreieck: a = "+a+" cm, α = 30°, β = 90°. Berechne b mit dem Sinussatz.",2*a+" cm")
 ][d]()}),
-C("Sinusfunktionen",d=>{let a=rand(2,9),b=rand(2,8),c=rand(-8,8),w=pick([30,45,60,90,120,180,270]);return [
+C("Sinusfunktionen",d=>{let a=rand(2,6),b=rand(2,5),c=rand(-5,5),w=pick([30,45,60,90,120,180,270]);return [
 ()=>Q("Wandle "+w+"° ins Bogenmaß um.",frac(w,180)+" · π"),
 ()=>Q("f(x) = "+a+" sin(x)"+sign(c)+". Amplitude?",a),
 ()=>Q("f(x) = "+a+" sin("+b+"x). Periodenlänge?","2π/"+b+" (ggf. gekürzt)"),
 ()=>Q("f(x) = "+a+" sin(x)"+sign(c)+". Maximaler Funktionswert?",a+c),
-()=>Q("f(x) = "+a+" sin("+b+"x)"+sign(c)+". Wertebereich?","["+ (c-a)+"; "+(c+a)+"]")
+()=>Q("f(x) = "+a+" sin("+b+"x)"+sign(c)+". Wertebereich?","["+ (c-a)+", "+(c+a)+"]")
 ][d]()}),
-C("Kombinatorik & Zufall",d=>{let n=rand(4,9),k=rand(2,3),a=rand(3,9),b=rand(3,9);return [
-()=>Q("Ein Code hat "+k+" Stellen. Jede Stelle hat "+n+" Möglichkeiten. Wie viele Codes?",n**k),
-()=>Q("Wie viele Möglichkeiten gibt es, "+n+" Personen in eine Reihe zu stellen?",Array.from({length:n},(_,i)=>i+1).reduce((x,y)=>x*y,1)),
+C("Kombinatorik & Zufall",d=>{let n=rand(3,6),k=rand(2,3),a=rand(2,5),b=rand(2,5);return [
+()=>Q("Ein Code hat "+k+" Stellen. Jede Stelle hat "+n+" Möglichkeiten. Wie viele Codes? Gib eine Potenz oder Anzahl an.",n+exp(k)+" = "+n**k),
+()=>Q("Wie viele Möglichkeiten gibt es, "+n+" Personen in eine Reihe zu stellen? Eine Fakultät genügt.",n+"! = "+Array.from({length:n},(_,i)=>i+1).reduce((x,y)=>x*y,1)),
 ()=>Q("Wie viele ungeordnete Zweiergruppen kann man aus "+n+" Personen bilden?",comb(n,2)),
-()=>Q("Urne: "+a+" rote, "+b+" blaue Kugeln. Zwei Züge ohne Zurücklegen. P(beide rot)?",frac(a*(a-1),(a+b)*(a+b-1))),
-()=>Q("Eine faire Münze wird "+n+"-mal geworfen. P(genau "+k+"-mal Kopf)?",frac(comb(n,k),2**n))
+()=>Q("Urne: "+a+" rote, "+b+" blaue Kugeln. Zwei Züge ohne Zurücklegen. P(beide rot)? Gib ein Produkt aus Brüchen an.",a+"/"+(a+b)+" · "+(a-1)+"/"+(a+b-1)+" = "+frac(a*(a-1),(a+b)*(a+b-1))),
+()=>Q("Eine faire Münze wird "+n+"-mal geworfen. P(genau "+k+"-mal Kopf)? Ein exakter Term genügt.","("+n+" über "+k+") / 2"+exp(n)+" = "+frac(comb(n,k),2**n))
 ][d]()}),
-C("Stereometrie",d=>{let r=rand(2,8),h=rand(2,10),k=rand(2,5);return [
+C("Stereometrie",d=>{let r=rand(2,5),h=rand(2,4),k=rand(2,4);return [
 ()=>Q("Kugel mit Radius "+r+" cm: Durchmesser?",2*r+" cm"),
 ()=>Q("Kugel mit Radius "+r+" cm: Oberfläche exakt mit π?",4*r*r+"π cm²"),
-()=>Q("Kegel mit r = "+r+" cm und h = "+3*h+" cm. Volumen exakt mit π?",r*r*h+"π cm³"),
-()=>Q("Kugel mit r = "+(r*3)+" cm. Volumen exakt mit π?",36*r**3+"π cm³"),
+()=>Q("Kegel mit r = "+r+" cm und h = "+3*h+" cm. Volumen exakt mit π? Ein Produkt genügt.",r+"² · "+h+"π cm³ = "+r*r*h+"π cm³"),
+()=>Q("Ein Kegel mit gleicher Grundfläche und Höhe wie ein Zylinder hat welchen Anteil an dessen Volumen?","1/3"),
 ()=>Q("Ein Kegel wird in allen Längen um Faktor "+k+" vergrößert. Faktor der Volumenänderung?",k**3)
 ][d]()}),
-C("CAS-Ergebnisse",d=>{let a=rand(2,9),b=rand(2,9),c=rand(2,6);return [
+C("CAS-Ergebnisse",d=>{let a=rand(2,6),b=rand(2,5),c=rand(2,5);return [
 ()=>Q("Ein CAS liefert x = "+a+" als Lösung. Berechne "+b+"x − "+c+".",a*b-c),
 ()=>Q("CAS: solve(x² = "+a*a+", x) liefert ±"+a+". Welche Lösung liegt in x > 0?",a),
-()=>Q("CAS liefert x = "+a+"/"+b+". Gib den Wert als gekürzten Bruch an.",frac(a,b)),
-()=>Q("CAS meldet für Gleichung (x − "+a+")/(x − "+a+") = 1: x ≠ "+a+". Warum?","Bei x = "+a+" ist der Nenner 0."),
-()=>Q("CAS liefert x = "+a+" und x = −"+a+" für x² = "+a*a+". Welche Lösung passt zu einer Seitenlänge?",a)
+()=>Q("CAS liefert x = "+2*a+"/"+2*b+". Gib den Wert als gekürzten Bruch an.",frac(a,b)),
+()=>Q("CAS: (x − "+a+")/(x − "+a+") = 1 für x ≠ "+a+". Warum ist x = "+a+" ausgeschlossen?","Der Nenner ist dann 0."),
+()=>Q("CAS liefert x = "+a+" und x = −"+a+" für x² = "+a*a+". Welche Lösung ist bei einer Seitenlänge zulässig? Begründe.",a+" (Längen sind positiv)")
 ][d]()})
 ]};
 const COLORS=["#6ee7c0","#77b8ff","#ffc56b","#f29ad7","#c4a4ff","#ff8b79"];
@@ -209,7 +209,7 @@ const $=id=>document.getElementById(id);
 const show=(id,on=true)=>$(id).hidden=!on;
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 const teamColor=(node,index)=>node.style.setProperty("--team",COLORS[index]);
-const storeKey="matheliga.game.v1",historyKey="matheliga.questions.v1";
+const storeKey="matheliga.game.mental.v2",historyKey="matheliga.questions.mental.v2";
 let state=null,active=null,interval=null,deadline=0,answerTeam=0,graded=false,revealed=false;
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
@@ -224,10 +224,12 @@ function buildTopics(){const grade=$("grade").value;$("topics").replaceChildren(
 function save(){if(state)write(storeKey,state)}
 function begin(){
  const grade=Number($("grade").value),categories=[...$("topics").querySelectorAll("input:checked")].map(x=>Number(x.value));
- if(!categories.length){show("setupError");return}
+ if(!categories.length){$("setupError").textContent="Bitte mindestens eine Kategorie auswählen.";show("setupError");return}
+ const roundSeconds=Number($("roundSeconds").value);
+ if(!Number.isInteger(roundSeconds)||roundSeconds<5||roundSeconds>300){$("setupError").textContent="Bitte gib eine Bedenkzeit zwischen 5 und 300 Sekunden ein.";show("setupError");return}
  show("setupError",false);
  const teams=[...$("teamNames").querySelectorAll("input")].map((x,i)=>({name:x.value.trim()||"Team "+(i+1),score:0}));
- state={grade,categories,teams,penalty:$("penalty").value==="1",turn:0,tiles:[],undo:[]};
+ state={grade,categories,teams,roundSeconds,penalty:$("penalty").value==="1",turn:0,tiles:[],undo:[]};
  for(let d=0;d<5;d++)for(let c of categories)state.tiles.push({cat:c,d,points:(d+1)*100,...fresh(grade,c,d),outcome:null});
  write(historyKey,seen);save();openBoard();
 }
@@ -235,7 +237,7 @@ function openBoard(){stopTimer();active=null;show("setup",false);show("game");sh
 function renderBoard(){
  const current=state.teams[state.turn],used=state.tiles.filter(t=>t.outcome!==null).length;
  $("turnLabel").replaceChildren();const dot=el("span","dot");teamColor(dot,state.turn);$("turnLabel").append(dot,document.createTextNode(current.name+" ist am Zug"));
- $("progress").textContent="Klasse "+state.grade+" · "+used+" / "+state.tiles.length+" Felder";
+ $("progress").textContent="Klasse "+state.grade+" · "+used+" / "+state.tiles.length+" Felder · "+state.roundSeconds+" s pro Frage";
  $("scoreboard").style.setProperty("--teams",state.teams.length);$("scoreboard").replaceChildren();
  state.teams.forEach((t,i)=>{const card=el("button","score"+(i===state.turn?" active":""));teamColor(card,i);card.append(el("span","score-name",t.name),el("strong","",t.score.toLocaleString("de-DE")));card.title=t.name+" als aktives Team wählen";card.onclick=()=>{state.turn=i;renderBoard();save()};$("scoreboard").append(card)});
  $("board").style.setProperty("--cols",state.categories.length);$("board").replaceChildren();
@@ -244,14 +246,14 @@ function renderBoard(){
  $("undo").disabled=!state.undo.length;$("finish").textContent="🏆 Finale starten";$("finish").disabled=!!state.final;
 }
 function stopTimer(){if(interval!==null){clearInterval(interval);interval=null}}
-function tick(){const ms=Math.max(0,deadline-Date.now()),seconds=Math.ceil(ms/1000);$("seconds").textContent=seconds;$("timerFill").style.width=(ms/300)+"%";$("clock").classList.toggle("urgent",seconds<=5);if(ms===0){stopTimer();$("timerLabel").textContent="Zeit abgelaufen";$("timerFill").style.width="0%"}}
+function tick(){const ms=Math.max(0,deadline-Date.now()),seconds=Math.ceil(ms/1000);$("seconds").textContent=seconds;$("timerFill").style.width=Math.min(100,ms/(state.roundSeconds*10))+"%";$("clock").classList.toggle("urgent",seconds<=5);if(ms===0){stopTimer();$("timerLabel").textContent="Zeit abgelaufen";$("timerFill").style.width="0%"}}
 function renderAnswerTeams(){const list=$("answerTeams");list.replaceChildren();state.teams.forEach((team,i)=>{const button=el("button","team-pick"+(answerTeam===i?" chosen":""),team.name);teamColor(button,i);button.setAttribute("aria-pressed",String(answerTeam===i));button.onclick=()=>{answerTeam=i;renderAnswerTeams();renderQuestionTeam()};list.append(button)})}
 function renderQuestionTeam(){const label=$("questionTeam");label.replaceChildren();const dot=el("span","dot");teamColor(dot,answerTeam);label.append(dot,document.createTextNode(state.teams[answerTeam].name))}
 function openQuestion(i){
  if(state.tiles[i].outcome)return;active=i;graded=false;revealed=false;answerTeam=state.turn;const t=state.tiles[i];
  $("questionMeta").textContent=curriculum[state.grade][t.cat].name+" · "+t.points+" Punkte";renderQuestionTeam();$("prompt").textContent=t.q;$("answer").textContent=t.a;show("solution",false);show("grading");show("result",false);
- $("reveal").disabled=false;$("seconds").textContent="30";$("timerLabel").textContent="Sekunden";$("clock").classList.remove("urgent","stopped");$("timerFill").style.width="100%";renderAnswerTeams();
- show("boardView",false);show("questionView");deadline=Date.now()+30000;stopTimer();interval=setInterval(tick,100);tick();
+ $("reveal").disabled=false;$("seconds").textContent=state.roundSeconds;$("timerLabel").textContent="Sekunden";$("clock").classList.remove("urgent","stopped");$("timerFill").style.width="100%";renderAnswerTeams();
+ show("boardView",false);show("questionView");deadline=Date.now()+state.roundSeconds*1000;stopTimer();interval=setInterval(tick,100);tick();
 }
 function reveal(){if(active===null)return;revealed=true;stopTimer();show("solution");$("reveal").disabled=true;$("clock").classList.add("stopped");$("timerLabel").textContent="Gestoppt"}
 function gradeAnswer(kind){
@@ -261,7 +263,7 @@ function gradeAnswer(kind){
 }
 function undo(){let u=state.undo.pop();if(!u)return;state.tiles[u.tile].outcome=null;state.teams[u.team].score-=u.delta;state.turn=u.turn;renderBoard();save()}
 function endGame(){stopTimer();show("boardView",false);show("questionView",false);show("finalView",false);show("winnerView");const ranked=state.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);const best=ranked.filter(t=>t.score===ranked[0].score);$("winnerTitle").textContent=best.length===1?"🏆 "+best[0].name+" gewinnt!":"Gleichstand: "+best.map(t=>t.name).join(" & ");$("ranking").replaceChildren();ranked.forEach((t,i)=>{const row=el("div","rank");teamColor(row,t.i);const rank=ranked.findIndex(x=>x.score===t.score)+1;row.append(el("span","",rank+". "+t.name),el("strong","",t.score+" P."));$("ranking").append(row)});const finished=state.final?.stage==="done";show("finalSummary",finished);show("continueGame",!finished);$("finalSummary").replaceChildren();if(finished){$("finalSummary").append(el("p","muted","Finalwertung"));state.teams.forEach((t,i)=>{const delta=state.final.deltas[i],row=el("div","rank");teamColor(row,i);row.append(el("span","",t.name+" · Einsatz "+state.final.wagers[i]+" P."),el("strong","",(delta>=0?"+":"")+delta+" P."));$("finalSummary").append(row)})}save();}
-function setupView(confirmFirst=true){if(confirmFirst&&state&&!confirm("Neue Runde vorbereiten? Der aktuelle Spielstand bleibt bis zum Start einer neuen Runde gespeichert."))return;stopTimer();if(state){$("grade").value=state.grade;$("teamCount").value=state.teams.length;$("penalty").value=state.penalty?"1":"0";buildNames();[...$("teamNames").querySelectorAll("input")].forEach((e,i)=>e.value=state.teams[i].name);buildTopics();[...$("topics").querySelectorAll("input")].forEach(e=>e.checked=state.categories.includes(Number(e.value)))} show("game",false);show("newGame",false);show("setup");show("resume",!!read(storeKey,null));active=null}
+function setupView(confirmFirst=true){if(confirmFirst&&state&&!confirm("Neue Runde vorbereiten? Der aktuelle Spielstand bleibt bis zum Start einer neuen Runde gespeichert."))return;stopTimer();if(state){$("grade").value=state.grade;$("teamCount").value=state.teams.length;$("penalty").value=state.penalty?"1":"0";$("roundSeconds").value=state.roundSeconds||30;buildNames();[...$("teamNames").querySelectorAll("input")].forEach((e,i)=>e.value=state.teams[i].name);buildTopics();[...$("topics").querySelectorAll("input")].forEach(e=>e.checked=state.categories.includes(Number(e.value)))} show("game",false);show("newGame",false);show("setup");show("resume",!!read(storeKey,null));active=null}
 $("teamCount").onchange=buildNames;$("grade").onchange=buildTopics;$("start").onclick=begin;$("resume").onclick=()=>{const saved=read(storeKey,null);if(saved&&saved.tiles&&saved.teams){state=saved;if(state.final)showFinal();else openBoard()}};$("newGame").onclick=()=>setupView();$("again").onclick=()=>setupView(false);$("continueGame").onclick=openBoard;$("reveal").onclick=reveal;$("correct").onclick=()=>gradeAnswer("correct");$("wrong").onclick=()=>gradeAnswer("wrong");$("skip").onclick=()=>gradeAnswer("skipped");$("back").onclick=openBoard;$("undo").onclick=undo;$("finish").onclick=startFinal;$("finishNoFinal").onclick=endGame;
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert("Nutze den Vollbildmodus deines Browsers.")}catch{alert("Vollbild ist hier nicht verfügbar. Nutze den Vollbildmodus des Browsers.")}};document.addEventListener("fullscreenchange",()=>{$("fullscreen").textContent=document.fullscreenElement?"⛶ Vollbild verlassen":"⛶ Vollbild"});
 // Finalrunde: Zustand und Einsätze werden lokal gespeichert, bis zur Wertung verdeckt.
